@@ -7,8 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -q project.zip -d proj
+      - name: Unzip newest project
+        run: |
+          Z=$(ls project_v*.zip | sort -V | tail -1)
+          echo "Using $Z"
+          unzip -q "$Z" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
